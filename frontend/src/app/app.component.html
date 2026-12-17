@@ -1,0 +1,19 @@
+<header class="barra">
+  <a class="marca" routerLink="/">front_angular_nest</a>
+  <nav>
+    <a routerLink="/" routerLinkActive="activo" [routerLinkActiveOptions]="{ exact: true }">Inicio</a>
+    <a routerLink="/blog" routerLinkActive="activo">Blog</a>
+    <a routerLink="/nosotros" routerLinkActive="activo">Nosotros</a>
+    @if (auth.logueado()) {
+      <a routerLink="/admin/perfil" routerLinkActive="activo">Perfil</a>
+      <button type="button" class="salir" (click)="salir()">Salir</button>
+    } @else {
+      <a routerLink="/auth/login" routerLinkActive="activo">Login</a>
+      <a routerLink="/auth/register" routerLinkActive="activo">Registro</a>
+    }
+  </nav>
+</header>
+
+<main class="contenedor">
+  <router-outlet />
+</main>

@@ -1,0 +1,26 @@
+<section class="tarjeta">
+  <h1>Perfil</h1>
+
+  @if (error) {
+    <div class="alerta alerta-error">{{ error }}</div>
+  }
+
+  @if (perfil) {
+    <p><strong>Correo:</strong> {{ perfil.email }}</p>
+    <p><strong>ID de usuario:</strong> {{ perfil.id }}</p>
+  } @else if (!error) {
+    <p>Cargando perfil...</p>
+  }
+
+  <p class="aviso">La sesión vence en {{ segundos }} segundos.</p>
+
+  <nav class="enlaces">
+    <a routerLink="/admin/inventario/categoria">Categorías</a>
+    <a routerLink="/admin/inventario/producto">Productos</a>
+    <a routerLink="/admin/cliente">Clientes</a>
+    <a routerLink="/admin/pedido/lista">Pedidos</a>
+    <a routerLink="/admin/pedido/nuevo">Nuevo pedido</a>
+  </nav>
+
+  <button type="button" class="btn btn-claro" (click)="cerrarSesion()">Cerrar sesión</button>
+</section>

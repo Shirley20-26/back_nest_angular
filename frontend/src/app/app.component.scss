@@ -1,0 +1,43 @@
+.barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 14px 24px;
+  background: var(--color-primario);
+
+  .marca {
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-decoration: none;
+  }
+
+  nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+
+    a {
+      color: #e0e7ff;
+      text-decoration: none;
+
+      &.activo {
+        color: #fff;
+        font-weight: 700;
+        border-bottom: 2px solid #fff;
+      }
+    }
+  }
+
+  .salir {
+    background: transparent;
+    border: 1px solid #e0e7ff;
+    color: #fff;
+    border-radius: 6px;
+    padding: 4px 12px;
+    cursor: pointer;
+  }
+}
