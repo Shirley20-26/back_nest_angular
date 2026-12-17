@@ -1,0 +1,47 @@
+@baseUrl = http://127.0.0.1:3000
+
+### 1. Register (crea el usuario en la BDD)
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "prueba",
+  "email": "rp@hm.com",
+  "password": "123456"
+}
+
+### 2. Login sin datos (diapositiva 44): debe responder 400 con los mensajes de validación
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{}
+
+### 3. Login con password incorrecto: debe responder 401
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "rp@hm.com",
+  "password": "999999"
+}
+
+### 4. Login correcto: devuelve access_token (pégalo en https://jwt.io para verificarlo)
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "rp@hm.com",
+  "password": "123456"
+}
+
+### 5. Users SIN token: debe responder 401 Unauthorized
+GET {{baseUrl}}/users
+
+### 6. Users CON token (primero envía el login 4; el token dura 60 segundos)
+GET {{baseUrl}}/users
+Authorization: Bearer {{login.response.body.$.access_token}}
+
+### 7. Profile con token (ruta protegida)
+GET {{baseUrl}}/auth/profile
+Authorization: Bearer {{login.response.body.$.access_token}}

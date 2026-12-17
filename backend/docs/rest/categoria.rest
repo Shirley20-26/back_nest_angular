@@ -1,0 +1,42 @@
+@baseUrl = http://127.0.0.1:3000
+
+### Listar categorías (arreglo vacío si no hay datos)
+GET {{baseUrl}}/categoria
+
+### Crear categoría
+POST {{baseUrl}}/categoria
+Content-Type: application/json
+
+{
+  "nombre": "Tecnología",
+  "detalle": "Productos tecnológicos"
+}
+
+### Modificar categoría
+PATCH {{baseUrl}}/categoria/1
+Content-Type: application/json
+
+{
+  "detalle": "Detalle modificado"
+}
+
+### Eliminar categoría
+DELETE {{baseUrl}}/categoria/1
+
+### Crear persona ligada al usuario 1 (relación 1 a 1)
+POST {{baseUrl}}/persona
+Content-Type: application/json
+
+{
+  "nombres": "Ana María",
+  "apellidos": "Pérez Loor",
+  "userId": 1
+}
+
+### Listar personas (incluye el usuario relacionado)
+GET {{baseUrl}}/persona
+
+### Users con token (primero haz login en auth.rest; el token dura 60 segundos)
+# Pega aquí el token del login
+GET {{baseUrl}}/users
+Authorization: Bearer PEGAR_TOKEN_AQUI
